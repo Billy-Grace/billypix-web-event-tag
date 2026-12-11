@@ -212,7 +212,10 @@ if (isBillyPixValid()) {
     data.gtmOnSuccess();
 }else{
     // Make it clear they the user messed up
-    log('[BG Event Tag] Warning: ' + billyFunctionName + ' not available in window, make sure to first run the "Billy Grace - Web Configuration" tag. For now we are still loading it, but this can lead to performance issued');
+    log('[BG Event Tag] Warning: ' + billyFunctionName + ' not available in window, make sure to first run the "Billy Grace - Web Configuration" tag. For now we are still loading it, but this can lead to performance issues');
+
+    // Consent from Google Consent Mode is only passed on by the configuration tag, so it's missing until that tag runs
+    log('[BG Event Tag] Warning: the visitor\'s consent (Google Consent Mode) is only passed on by the "Billy Grace - Web Configuration" tag. Until that tag runs, this event is sent as if consent mode is off.');
 
     // The backup functionality to add the BillyPix object if the sequencing was off
     // Can be added to the window before loading the js bundle
